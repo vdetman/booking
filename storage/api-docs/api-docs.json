@@ -1,0 +1,340 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/bookings": {
+            "get": {
+                "tags": [
+                    "Bookings"
+                ],
+                "summary": "Получить список бронирований",
+                "description": "Получить список бронирований",
+                "operationId": "api.bookings.list",
+                "parameters": [
+                    {
+                        "name": "guide_id",
+                        "in": "query",
+                        "description": "Фильтр по ID гида",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "date_from",
+                        "in": "query",
+                        "description": "Фильтр по дате от",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query",
+                        "description": "Фильтр по дате до",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Поиск по названию тура или имени охотника",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "list": {
+                                            "$ref": "#/components/schemas/RBookingCollection"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Bookings"
+                ],
+                "summary": "Создать новое бронирование",
+                "description": "Создать новое бронирование",
+                "operationId": "api.bookings.create",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "tour_name",
+                                    "hunter_name",
+                                    "guide_id",
+                                    "date",
+                                    "participants_count"
+                                ],
+                                "properties": {
+                                    "tour_name": {
+                                        "type": "string",
+                                        "example": "Охота на медведя"
+                                    },
+                                    "hunter_name": {
+                                        "type": "string",
+                                        "example": "Иван Петров"
+                                    },
+                                    "guide_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-11-15"
+                                    },
+                                    "participants_count": {
+                                        "type": "integer",
+                                        "example": 3
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Бронирование успешно создано"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/RBooking"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Ошибка",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "error": {
+                                            "type": "string",
+                                            "example": "У гида есть бронь на эту дату"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Ошибка валидации",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": {
+                                                "field": [
+                                                    "Ошибка в поле"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/guides": {
+            "get": {
+                "tags": [
+                    "Guides"
+                ],
+                "summary": "Возвращает данные о зубах для конкретного вида работы",
+                "description": "Возвращает данные о зубах для конкретного вида работы",
+                "operationId": "api.guides.list",
+                "parameters": [
+                    {
+                        "name": "min_experience",
+                        "in": "query",
+                        "description": "Фильтр по мин. опыту",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Поиск по имени",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "list": {
+                                            "$ref": "#/components/schemas/RGuideCollection"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "RBooking": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "tour_name": {
+                        "type": "string",
+                        "example": "Охота на медведя"
+                    },
+                    "hunter_name": {
+                        "type": "string",
+                        "example": "Иван Петров"
+                    },
+                    "guide_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-11-15"
+                    },
+                    "participants_count": {
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "guide": {
+                        "properties": {
+                            "id": {
+                                "type": "integer",
+                                "example": 1
+                            },
+                            "name": {
+                                "type": "string",
+                                "example": "Сергей Иванов"
+                            },
+                            "experience_years": {
+                                "type": "integer",
+                                "example": 5
+                            },
+                            "is_active": {
+                                "type": "boolean",
+                                "example": true
+                            }
+                        },
+                        "type": "object"
+                    }
+                },
+                "type": "object"
+            },
+            "RBookingCollection": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/components/schemas/RBooking"
+                }
+            },
+            "RGuide": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": "1"
+                    },
+                    "experience_years": {
+                        "type": "integer",
+                        "example": "5"
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "Серёга 4x4"
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "example": true
+                    }
+                },
+                "type": "object"
+            },
+            "RGuideCollection": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/components/schemas/RGuide"
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Bookings",
+            "description": "Bookings management"
+        },
+        {
+            "name": "Guides",
+            "description": "Guides"
+        }
+    ]
+}
